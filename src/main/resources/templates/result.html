@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Result</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+</div>
+
+<div class="container">
+    <div class="result-summary">
+        <h2>🎉 Test Completed!</h2>
+        <div class="result-details">
+            <p><strong>Student Name:</strong> <span th:text="${studentName}"></span></p>
+            <p><strong>Roll Number:</strong> <span th:text="${rollNo}"></span></p>
+        </div>
+        
+        <div class="score-box">
+            <div class="score-value" th:text="${result.score}"></div>
+            <div class="score-max" th:text="'/' + ${result.total}"></div>
+            <div class="percentage" th:text="${'(' + (result.score * 100 / result.total) + '%'}"></div>
+        </div>
+        
+        <a class="btn primary" th:href="@{/}">Back to Home</a>
+    </div>
+
+    <div class="feedback-section">
+        <h3>Detailed Feedback</h3>
+        <div th:each="fb, idx : ${result.feedback}" class="feedback-card" th:classappend="${fb.correct()} ? 'correct' : 'wrong'">
+            <div class="feedback-header">
+                <h4>Question <span th:text="${idx.index + 1}"></span></h4>
+                <span class="feedback-badge" th:text="${fb.correct()} ? '✓ Correct' : '✗ Wrong'"></span>
+            </div>
+            <p class="question-text"><strong th:text="${fb.question().getQuestionText()}"></strong></p>
+            <p><strong>Your Answer:</strong> <span th:text="${fb.selectedOption()}"></span></p>
+            <p><strong>Correct Answer:</strong> <span th:text="${fb.question().getCorrectOption()}"></span></p>
+            <p class="explanation"><strong>Explanation:</strong> <span th:text="${fb.question().getExplanation()}"></span></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

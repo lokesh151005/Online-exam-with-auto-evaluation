@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Link</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${teacherName}"></strong></span>
+        <a th:href="@{/teacher/dashboard}" class="btn-nav">Dashboard</a>
+        <a th:href="@{/teacher/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="test-link-card">
+        <h2>Share Test with Students</h2>
+        
+        <div class="test-details">
+            <h3 th:text="${test.getTestName()}"></h3>
+            <p th:text="${test.getDescription()}"></p>
+            
+            <div class="test-info">
+                <p><strong>Total Questions:</strong> <span th:text="${test.getTotalQuestions()}"></span></p>
+                <p><strong>Start Time:</strong> <span th:text="${#temporals.format(test.getStartTime(), 'dd/MM/yyyy HH:mm')}"></span></p>
+                <p><strong>End Time:</strong> <span th:text="${#temporals.format(test.getEndTime(), 'dd/MM/yyyy HH:mm')}"></span></p>
+            </div>
+        </div>
+
+        <div class="share-section">
+            <h3>Student Test Code</h3>
+            <p>Share this code with your students. They will enter this code to access the test.</p>
+            
+            <div class="code-box">
+                <code id="testCode" th:text="${testCode}"></code>
+                <button class="btn-copy" onclick="copyToClipboard()">Copy</button>
+            </div>
+
+            <h3>Instructions for Students</h3>
+            <ol>
+                <li>Go to the student login page</li>
+                <li>Login with their roll number and password</li>
+                <li>Enter the test code: <strong th:text="${testCode}"></strong></li>
+                <li>Start the test and answer all questions</li>
+                <li>Submit to get instant evaluation and feedback</li>
+            </ol>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/teacher/test/{id}/questions(id=${test.getId()})}" class="btn secondary">View/Edit Questions</a>
+            <a th:href="@{/teacher/dashboard}" class="btn primary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard() {
+    const codeElement = document.getElementById('testCode');
+    const code = codeElement.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+        alert('Test code copied to clipboard!');
+    });
+}
+</script>
+</body>
+</html>

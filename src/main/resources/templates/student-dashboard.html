@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${studentName}"></strong></span>
+        <a th:href="@{/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="dashboard-card">
+        <h2>Student Dashboard</h2>
+        <p>Enter the test code provided by your teacher to start the test.</p>
+
+        <p th:if="${error}" class="alert error" th:text="${error}"></p>
+        <p th:if="${success}" class="alert success" th:text="${success}"></p>
+
+        <form th:action="@{/join-test}" method="post" class="test-join-form">
+            <div class="form-group">
+                <label for="testCode">Test Code</label>
+                <input id="testCode" name="testCode" type="text" placeholder="Enter the test code" required>
+                <small>Ask your teacher for the test code</small>
+            </div>
+            <button class="btn primary full" type="submit">Start Test</button>
+        </form>
+    </div>
+
+    <div class="info-card">
+        <h3>ℹ️ How to Take a Test</h3>
+        <ol>
+            <li>Get the test code from your teacher</li>
+            <li>Enter the test code above</li>
+            <li>Answer all questions carefully</li>
+            <li>Submit to get instant evaluation and feedback</li>
+        </ol>
+    </div>
+</div>
+</body>
+</html>

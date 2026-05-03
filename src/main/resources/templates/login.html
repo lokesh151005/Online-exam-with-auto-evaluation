@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/register}">Student Registration</a>
+        <a th:href="@{/teacher/login}">Teacher Login</a>
+    </div>
+</div>
+
+<div class="container card form-container">
+    <h2>Student Login</h2>
+    <p>Enter your login credentials to start your test.</p>
+
+    <p th:if="${error}" class="alert error" th:text="${error}"></p>
+    <p th:if="${success}" class="alert success" th:text="${success}"></p>
+
+    <form th:action="@{/login}" method="post">
+        <label for="rollNo">Roll Number</label>
+        <input id="rollNo" name="rollNo" type="text" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <button class="btn primary full" type="submit">Login</button>
+    </form>
+
+    <p class="small-link">Not registered yet? <a th:href="@{/register}">Register now</a></p>
+</div>
+</body>
+</html>

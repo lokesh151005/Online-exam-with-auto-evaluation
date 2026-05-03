@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Test</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${studentName}"></strong></span>
+        <a th:href="@{/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-card exam-header">
+        <h2>Online Test</h2>
+        <p>Answer all questions carefully and click submit for instant evaluation and feedback.</p>
+        <p th:if="${questions.isEmpty()}" class="alert error">No questions available for this test.</p>
+    </div>
+
+    <form th:if="!${questions.isEmpty()}" th:action="@{/submit}" method="post" class="exam-form">
+        <div class="question-card" th:each="q, idx : ${questions}">
+            <div class="question-number">Question <span th:text="${idx.index + 1}"></span> of <span th:text="${questions.size()}"></span></div>
+            <h3 th:text="${q.questionText}"></h3>
+            
+            <div class="options">
+                <label class="option">
+                    <input type="radio" th:name="${'q_' + q.id}" value="A" required>
+                    <span class="option-letter">A</span>
+                    <span class="option-text" th:text="${q.optionA}"></span>
+                </label>
+                <label class="option">
+                    <input type="radio" th:name="${'q_' + q.id}" value="B" required>
+                    <span class="option-letter">B</span>
+                    <span class="option-text" th:text="${q.optionB}"></span>
+                </label>
+                <label class="option">
+                    <input type="radio" th:name="${'q_' + q.id}" value="C" required>
+                    <span class="option-letter">C</span>
+                    <span class="option-text" th:text="${q.optionC}"></span>
+                </label>
+                <label class="option">
+                    <input type="radio" th:name="${'q_' + q.id}" value="D" required>
+                    <span class="option-letter">D</span>
+                    <span class="option-text" th:text="${q.optionD}"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button class="btn primary full" type="submit">Submit Test</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

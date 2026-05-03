@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${teacherName}"></strong></span>
+        <a th:href="@{/teacher/create-test}" class="btn-nav">Create Test</a>
+        <a th:href="@{/teacher/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="dashboard-header">
+        <h2>Teacher Dashboard</h2>
+        <a th:href="@{/teacher/create-test}" class="btn primary">+ Create New Test</a>
+    </div>
+
+    <div th:if="${tests.isEmpty()}" class="info-card">
+        <p>You haven't created any tests yet. <a th:href="@{/teacher/create-test}">Create your first test</a></p>
+    </div>
+
+    <div th:if="!${tests.isEmpty()}" class="tests-list">
+        <h3>Your Tests</h3>
+        <table class="tests-table">
+            <thead>
+                <tr>
+                    <th>Test Name</th>
+                    <th>Test Code</th>
+                    <th>Questions</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="test : ${tests}">
+                    <td th:text="${test.getTestName()}"></td>
+                    <td><code th:text="${test.getTestCode()}"></code></td>
+                    <td th:text="${test.getTotalQuestions()}"></td>
+                    <td th:text="${#temporals.format(test.getStartTime(), 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${#temporals.format(test.getEndTime(), 'dd/MM/yyyy HH:mm')}"></td>
+                    <td>
+                        <span th:if="${test.getIsActive()}" class="status active">Active</span>
+                        <span th:if="!${test.getIsActive()}" class="status inactive">Inactive</span>
+                    </td>
+                    <td class="actions">
+                        <a th:href="@{/teacher/test/{id}/link(id=${test.getId()})}" class="btn small">Get Link</a>
+                        <a th:href="@{/teacher/test/{id}/questions(id=${test.getId()})}" class="btn small">View Questions</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

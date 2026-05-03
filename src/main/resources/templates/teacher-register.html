@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/teacher/login}">Teacher Login</a>
+        <a th:href="@{/register}">Student Registration</a>
+    </div>
+</div>
+
+<div class="container card form-container">
+    <h2>Teacher Registration</h2>
+    <p>Create your account to create and manage tests.</p>
+
+    <p th:if="${error}" class="alert error" th:text="${error}"></p>
+    <p th:if="${success}" class="alert success" th:text="${success}"></p>
+
+    <form th:action="@{/teacher/register}" method="post">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="6">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6">
+
+        <button class="btn primary full" type="submit">Register</button>
+    </form>
+
+    <p class="small-link">Already registered? <a th:href="@{/teacher/login}">Login here</a></p>
+</div>
+</body>
+</html>

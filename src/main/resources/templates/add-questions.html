@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Questions to Test</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${teacherName}"></strong></span>
+        <a th:href="@{/teacher/dashboard}" class="btn-nav">Dashboard</a>
+        <a th:href="@{/teacher/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="test-header">
+        <h2 th:text="'Add Questions to: ' + ${test.getTestName()}"></h2>
+        <p th:text="${test.getDescription()}"></p>
+        <p><strong>Test Code:</strong> <code th:text="${test.getTestCode()}"></code></p>
+        <p><strong>Questions Added:</strong> <span th:text="${questions.size()}"></span></p>
+    </div>
+
+    <div class="form-card add-question-form">
+        <h3>Add New Question</h3>
+        <p th:if="${error}" class="alert error" th:text="${error}"></p>
+        <p th:if="${success}" class="alert success" th:text="${success}"></p>
+
+        <form th:action="@{/teacher/add-question}" method="post">
+            <div class="form-group">
+                <label for="questionText">Question</label>
+                <textarea id="questionText" name="questionText" rows="2" required placeholder="Enter the question text..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="optionA">Option A</label>
+                    <input id="optionA" name="optionA" type="text" required>
+                </div>
+                <div class="form-group">
+                    <label for="optionB">Option B</label>
+                    <input id="optionB" name="optionB" type="text" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="optionC">Option C</label>
+                    <input id="optionC" name="optionC" type="text" required>
+                </div>
+                <div class="form-group">
+                    <label for="optionD">Option D</label>
+                    <input id="optionD" name="optionD" type="text" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="correctOption">Correct Answer</label>
+                    <select id="correctOption" name="correctOption" required>
+                        <option value="">Select...</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="explanation">Explanation (for incorrect answers)</label>
+                <textarea id="explanation" name="explanation" rows="3" placeholder="Explain why the correct answer is correct..."></textarea>
+            </div>
+
+            <button class="btn primary full" type="submit">Add Question</button>
+        </form>
+    </div>
+
+    <div th:if="!${questions.isEmpty()}" class="questions-list">
+        <h3>Questions Added (<span th:text="${questions.size()}"></span>)</h3>
+        <div th:each="q, idx : ${questions}" class="question-item">
+            <div class="question-content">
+                <h4 th:text="${'Q' + (idx.index + 1) + '. ' + q.getQuestionText()}"></h4>
+                <div class="options-preview">
+                    <p><strong>A:</strong> <span th:text="${q.getOptionA()}"></span></p>
+                    <p><strong>B:</strong> <span th:text="${q.getOptionB()}"></span></p>
+                    <p><strong>C:</strong> <span th:text="${q.getOptionC()}"></span></p>
+                    <p><strong>D:</strong> <span th:text="${q.getOptionD()}"></span></p>
+                </div>
+                <p class="correct-answer"><strong>Correct:</strong> <span th:text="${q.getCorrectOption()}"></span></p>
+            </div>
+            <form th:action="@{/teacher/delete-question/{id}(id=${q.getId()})}" method="post" class="delete-form">
+                <button class="btn danger small" type="submit" onclick="return confirm('Are you sure you want to delete this question?')">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a th:href="@{/teacher/test/{id}/link(id=${test.getId()})}" class="btn primary">Done - Get Test Link</a>
+        <a th:href="@{/teacher/dashboard}" class="btn secondary">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

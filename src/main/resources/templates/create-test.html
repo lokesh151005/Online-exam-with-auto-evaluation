@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Test</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <span>Welcome, <strong th:text="${teacherName}"></strong></span>
+        <a th:href="@{/teacher/dashboard}" class="btn-nav">Dashboard</a>
+        <a th:href="@{/teacher/logout}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-card create-test-form">
+        <h2>Create New Test</h2>
+        <p>Fill in the test details below to create a new test.</p>
+
+        <p th:if="${error}" class="alert error" th:text="${error}"></p>
+        <p th:if="${success}" class="alert success" th:text="${success}"></p>
+
+        <form th:action="@{/teacher/create-test}" method="post">
+            <div class="form-group">
+                <label for="testName">Test Name</label>
+                <input id="testName" name="testName" type="text" required placeholder="e.g., Java Programming Quiz">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe what this test is about..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startTime">Start Time</label>
+                    <input id="startTime" name="startTime" type="datetime-local" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="endTime">End Time</label>
+                    <input id="endTime" name="endTime" type="datetime-local" required>
+                </div>
+            </div>
+
+            <button class="btn primary full" type="submit">Create Test & Add Questions</button>
+        </form>
+
+        <p><a th:href="@{/teacher/dashboard}">Back to Dashboard</a></p>
+    </div>
+</div>
+</body>
+</html>

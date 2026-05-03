@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auto Evaluation System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <h1 class="logo">Online Auto Evaluation System</h1>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/register}">Student Registration</a>
+        <a th:href="@{/login}">Student Login</a>
+        <a th:href="@{/teacher/register}">Teacher Registration</a>
+        <a th:href="@{/teacher/login}">Teacher Login</a>
+    </div>
+</div>
+
+<div class="container hero">
+    <h1>Welcome to Online Test Portal</h1>
+    <p class="subtitle">Take your test with instant auto-evaluation and detailed feedback.</p>
+    
+    <div class="role-selection">
+        <div class="role-card student-role">
+            <h2>👨‍🎓 Student</h2>
+            <p>Register or login to take tests and get instant evaluation with feedback.</p>
+            <div class="role-actions">
+                <a class="btn primary" th:href="@{/register}">Register</a>
+                <a class="btn secondary" th:href="@{/login}">Login</a>
+            </div>
+        </div>
+        
+        <div class="role-card teacher-role">
+            <h2>👨‍🏫 Teacher</h2>
+            <p>Register or login to create tests, add questions, and manage students.</p>
+            <div class="role-actions">
+                <a class="btn primary" th:href="@{/teacher/register}">Register</a>
+                <a class="btn secondary" th:href="@{/teacher/login}">Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
